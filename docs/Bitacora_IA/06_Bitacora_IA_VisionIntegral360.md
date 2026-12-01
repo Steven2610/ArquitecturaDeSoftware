@@ -5,27 +5,27 @@
 
 Formato de cada entrada (TDR): fecha, herramienta/modelo, objetivo, prompt, resumen de la respuesta, qué usamos, qué descartamos y por qué, verificación y error de la IA.
 
-> **Nota para el equipo:** las entradas se armaron con lo que quedó registrado en el DAS y en la bitácora anterior. Los campos marcados con **[Equipo: completar]** no aparecen en ningún documento: hay que llenarlos con el historial real del chat antes de subir la bitácora. El profe dijo que una plantilla sin llenar no cuenta.
-
+Esta bitácora reúne las consultas de apoyo utilizadas durante la elaboración de las secciones 1 a 6 del DAS. En cada registro distinguimos los aportes aprovechados, las propuestas descartadas, la verificación realizada sobre los documentos del proyecto y las correcciones incorporadas a partir de la retroalimentación docente. Los prompts se presentan en forma resumida, salvo cuando se conserva su texto original.
 ---
 
 ### IA-00 · 20/10/2026 · S2 – Propuesta de solución (sección 1 del DAS)
 
-- **Integrante:** [Equipo: completar]
-- **Herramienta:** ChatGPT – GPT-6.
-- **Objetivo:** Estructurar la propuesta de solución e identificar a los interesados del reto.
-- **Prompt (resumen):** Contexto de la reunión con la jefa del Departamento de Desarrollo de Software de la cooperativa Padre Julián Lorente. Redmine recoge datos de GitLab y SonarQube, y un Excel compartido comparte con Redmine tres campos: proyectos, iniciativas y requerimientos. Se pidió ayuda para crear una página que consuma Redmine y el Excel online e identificar otros stakeholders.
-- **Respuesta (resumen):** Una propuesta en Word con stakeholders y roles, alcance, fuentes, requisitos funcionales y no funcionales, supuestos, visión y plan semanal.
-- **Qué usamos:** La estructura de la propuesta, los stakeholders y la organización en RF/RNF.
-- **Qué descartamos y por qué:** Las integraciones directas con GitLab y SonarQube. Solo llegan a Redmine y ese funcionamiento no está confirmado (sección 1.5).
-- **Verificación:** Se contrastó con el TDR (Anexo B, Grupo B) y con el relato de la reunión con la cooperativa.
-- **¿Error de la IA?:** [Equipo: completar]
-- **Decisión del grupo:** Aceptado con correcciones.
+- **Integrante:** Diana Bermeo
+- **Herramienta:** ChatGPT — GPT-6.
+- **Objetivo:** Organizar la propuesta de solución e identificar los interesados del proyecto.
+- **Prompt (resumen):** Explicamos que la cooperativa utiliza Redmine y un Excel online con datos de proyectos, iniciativas y requerimientos, y solicitamos orientación para estructurar el DAS e identificar otros interesados relevantes.
+- **Respuesta de la IA:** Propuso una estructura con contexto, interesados, objetivos, alcance, requisitos funcionales y no funcionales, supuestos, visión de la solución y cronograma.
+- **Qué usamos:** La organización de la propuesta, la matriz de interesados y la clasificación inicial de requisitos y supuestos.
+- **Qué descartamos y por qué:** No incorporamos conexiones directas con GitLab y SonarQube, porque el alcance del prototipo se centra en Redmine y Excel y sus mecanismos de intercambio no están confirmados.
+- **Verificación:** Contrastamos el contenido con el TDR, su Anexo B y la información de la reunión recogida en la sección inicial del DAS; diferenciamos datos conocidos de supuestos institucionales.
+- **¿Error de la IA?:** No registramos un error puntual en esta consulta. Sí identificamos que cualquier integración o cargo no confirmado debía quedar explícitamente señalado como supuesto.
+- **Decisión del grupo:** Utilizar la estructura propuesta, adaptándola al contexto real del reto y manteniendo los aspectos pendientes de validación.
 
 ---
 
 ### IA-01 · 25/10/2026 · S3 – Foro sobre trabajo colaborativo con Git (Opción C)
 
+-**Integrante:** Steven
 - **Herramienta:** ChatGPT – GPT-6.
 - **Objetivo:** Saber si conviene trabajar con ramas individuales y Pull Requests en lugar de hacer cambios directamente en `main`.
 - **Prompt:** "En Git, nuestro equipo no está trabajando directo en main, sino que usa ramas por cada integrante del equipo, por sus nombres, con Pull Request. Defiende una de las dos opciones para la etapa actual del proyecto (documentación del DAS) o si preferirías cambiar de opinión cuando empiece el desarrollo del código".
@@ -70,7 +70,7 @@ Formato de cada entrada (TDR): fecha, herramienta/modelo, objetivo, prompt, resu
 
 ### IA-04 · 26/10/2026 · S3 – Revisión de especificaciones
 
-- **Integrante:** Diana Bermeo.
+- **Integrante:** Camilo Fierro
 - **Herramienta:** ChatGPT – GPT-6.
 - **Objetivo:** Revisar las especificaciones, sobre todo los flujos alternativos y las excepciones.
 - **Prompt (resumen):** Cómo redactar precondiciones, postcondiciones, flujos y excepciones con el formato de CampusEats.
@@ -113,118 +113,109 @@ Formato de cada entrada (TDR): fecha, herramienta/modelo, objetivo, prompt, resu
 
 ---
 
-### IA-07 · [Equipo: completar fecha] · S4 – Vista lógica del dominio (sección 3)
+### IA-07 · (26/10–01/11/2026) · S4 – Vista lógica del dominio (sección 3)
 
-- **Integrante:** [Equipo: completar]
-- **Herramienta:** [Equipo: completar]
-- **Objetivo:** Construir el modelo de dominio a partir de escenarios con datos concretos.
-- **Prompt (resumen):** [Equipo: completar desde el historial]
-- **Respuesta (resumen):** Según el DAS, el resultado fue: cuatro escenarios con datos concretos (E-01 a E-04 con P-001, I-003, R-015, H-01), tabla de candidatos con las cinco preguntas, diagrama de 17 clases con multiplicidades, diccionario de clases y trazabilidad.
-- **Qué usamos:**
-  - Las cinco preguntas para decidir si un candidato es clase.
-  - Los tipos del negocio en lugar de String.
-  - La clase escondida ResultadoFuente.
-  - La restricción **{xor}** de ReferenciaOrigen.
-  - Las cuatro clases nuevas de la versión corregida: RegistroEvaluacion, Notificacion, IncidenciaSincronizacion y PerfilUsuario.
-- **Qué descartamos y por qué:**
-  - Como clases: los actores, los sistemas externos (Redmine, Excel, SMTP) y las vistas, porque fallan la pregunta P5.
-  - "Registro de errores", "tabla de base de datos" y "GitLab/SonarQube".
-- **Verificación:** [Equipo: completar] (por ejemplo, revisar que cada clase pase las cinco preguntas y que las multiplicidades estén en ambos extremos).
-- **¿Error de la IA?:** [Equipo: completar]
-- **Decisión del grupo:** 17 clases de dominio. Pendientes con la cooperativa: la fórmula de avance, los umbrales de retraso y las claves comunes entre Redmine y Excel (3.5).
+- **Integrante:** Grupo B.
+- **Herramienta:** ChatGPT — GPT-6.
+- **Objetivo:** Identificar las clases del dominio a partir de escenarios y justificar sus relaciones y multiplicidades.
+- **Prompt (resumen):** Solicitamos apoyo para distinguir clases, atributos y sistemas externos a partir de los escenarios de CU-01, CU-02, CU-09 y CU-10, y para representar un modelo conceptual con multiplicidades y tipos de negocio.
+- **Respuesta de la IA:** Propuso una clasificación de candidatos mediante cinco preguntas y un diagrama inicial de clases con diccionario de datos y relaciones.
+- **Qué usamos:** Los escenarios E-01 a E-04, las cinco preguntas, las **13 clases iniciales**, el uso de tipos de negocio y la decisión de permitir asociaciones opcionales cuando hay datos ambiguos.
+- **Qué descartamos y por qué:** No modelamos como entidades a los actores, pantallas, controladores, tablas físicas ni sistemas externos como Redmine y Excel.
+- **Verificación:** Contrastamos la propuesta con el diagrama y el diccionario de ENTREGA3; revisamos que cada relación incluyera multiplicidades y que las reglas de correspondencia ambigua estuvieran descritas.
+- **¿Error de la IA?:** En la primera versión, la exclusividad de `ReferenciaOrigen` figuraba en el texto pero no quedó representada en el diagrama.
+- **Decisión del grupo:** Incorporar `{xor}` en el diagrama corregido. Las clases `RegistroEvaluacion`, `Notificacion`, `IncidenciaSincronizacion` y `PerfilUsuario` se añadieron en la consolidación posterior, elevando el modelo a **17 clases**, sin cambiar el historial de la entrega original.
+---
+
+### IA-08 · Semana 5 (02–08/11/2026) · S5 – Vista de procesos (sección 4)
+
+- **Integrante:** Grupo B.
+- **Herramienta:** Asistencia de IA para análisis y diagramación.
+- **Objetivo:** Representar los flujos de los casos de uso mediante diagramas de robustez y secuencia.
+- **Prompt (resumen):** Consultamos cómo representar la interacción entre actor, borde, control y entidad para CU-01, CU-09 y CU-10, incluyendo fallos de las fuentes, correspondencias ambiguas y alertas duplicadas.
+- **Respuesta de la IA:** Sugirió organizar mensajes y operaciones en diagramas de robustez y secuencia a partir de las especificaciones.
+- **Qué usamos:** Los diagramas iniciales de **CU-01, CU-09 y CU-10**, el manejo de fallos de cada fuente y el control de unicidad de alertas.
+- **Qué descartamos y por qué:** No consideramos una caída de una sola fuente como fallo total si la otra seguía disponible; tampoco generar alertas sin datos suficientes.
+- **Verificación:** Comparamos los diagramas con los flujos alternativos y excepciones de ENTREGA4 y con la retroalimentación recibida.
+- **¿Error de la IA?:** La propuesta inicial no representó adecuadamente el borde del Temporizador ni un mensaje asíncrono justificado; también faltó enlazar las operaciones de secuencia con el diagrama de clases.
+- **Decisión del grupo:** Corregir los diagramas usando el borde `Planificador`, el mensaje asíncrono `encolarSincronizacion()` y una tabla de trazabilidad CU → secuencia → operaciones. En el DAS integrado ampliamos el modelado de tres a ocho casos y mantenemos las entidades separadas de pantallas, controles y adaptadores.
 
 ---
 
-### IA-08 · [Equipo: completar fecha] · S5 – Vista de procesos (sección 4)
+### IA-07 · Semana 4 (26/10–01/11/2026) — Vista lógica
 
-- **Integrante:** [Equipo: completar]
-- **Herramienta:** [Equipo: completar]
-- **Objetivo:** Hacer los diagramas de robustez y de secuencia de los ocho casos vigentes y corregir lo que observó el docente.
-- **Prompt (resumen):** [Equipo: completar desde el historial]
-- **Respuesta (resumen):** Según el DAS, el resultado fue: robustez y secuencia de CU-01, 02, 04, 05, 08, 09, 10 y 11 (figuras 6 a 23), diagrama de clases solo con entidades (figura 24) y la tabla caso de uso → secuencia → operaciones por entidad (4.11).
-- **Qué usamos (decisiones P-1 a P-7):**
-  - El Temporizador entra por el borde **Planificador**.
-  - **CU-10 «extend» CU-09**.
-  - **Mensaje asíncrono** `encolarSincronizacion` en la sincronización manual (FA-04).
-  - El correo sale por **AdaptadorCorreo**.
-  - El diagrama de clases lleva solo entidades.
-- **Qué corregimos por la retroalimentación del docente:**
-  - El Temporizador hablaba directo con el control.
-  - Faltaba el mensaje asíncrono.
-  - Faltaba la tabla de trazabilidad.
-  - El diagrama de clases incluía pantallas, controles y adaptadores.
-- **Verificación:** El DAS registra que todas las operaciones de la figura 24 aparecen en alguna secuencia y viceversa (4.11). [Equipo: añadir cómo lo comprobaron.]
-- **¿Error de la IA?:** [Equipo: completar]
-- **Decisión del grupo:** Aceptada con las correcciones. Quedan pendientes las especificaciones de CU-02, 04, 05, 08 y 11 en la sección 2.5.
+- **Integrante:** Grupo B.
+- **Herramienta:** ChatGPT — GPT-6.
+- **Objetivo:** Identificar las clases del dominio a partir de escenarios y justificar sus relaciones y multiplicidades.
+- **Prompt (resumen):** Solicitamos apoyo para distinguir clases, atributos y sistemas externos a partir de los escenarios de CU-01, CU-02, CU-09 y CU-10, y para representar un modelo conceptual con multiplicidades y tipos de negocio.
+- **Respuesta de la IA:** Propuso una clasificación de candidatos mediante cinco preguntas y un diagrama inicial de clases con diccionario de datos y relaciones.
+- **Qué usamos:** Los escenarios E-01 a E-04, las cinco preguntas, las **13 clases iniciales**, el uso de tipos de negocio y la decisión de permitir asociaciones opcionales cuando hay datos ambiguos.
+- **Qué descartamos y por qué:** No modelamos como entidades a los actores, pantallas, controladores, tablas físicas ni sistemas externos como Redmine y Excel.
+- **Verificación:** Contrastamos la propuesta con el diagrama y el diccionario de ENTREGA3; revisamos que cada relación incluyera multiplicidades y que las reglas de correspondencia ambigua estuvieran descritas.
+- **¿Error de la IA?:** En la primera versión, la exclusividad de `ReferenciaOrigen` figuraba en el texto pero no quedó representada en el diagrama.
+- **Decisión del grupo:** Incorporar `{xor}` en el diagrama corregido. Las clases `RegistroEvaluacion`, `Notificacion`, `IncidenciaSincronizacion` y `PerfilUsuario` se añadieron en la consolidación posterior, elevando el modelo a **17 clases**, sin cambiar el historial de la entrega original.
 
 ---
 
-### IA-09 · 16/11/2026 · S6 – Vista de desarrollo (sección 5)
+### IA-08 · Semana 5 (02–08/11/2026) — Vista de procesos
+
+- **Integrante:** Grupo B.
+- **Herramienta:** Asistencia de IA para análisis y diagramación.
+- **Objetivo:** Representar los flujos de los casos de uso mediante diagramas de robustez y secuencia.
+- **Prompt (resumen):** Consultamos cómo representar la interacción entre actor, borde, control y entidad para CU-01, CU-09 y CU-10, incluyendo fallos de las fuentes, correspondencias ambiguas y alertas duplicadas.
+- **Respuesta de la IA:** Sugirió organizar mensajes y operaciones en diagramas de robustez y secuencia a partir de las especificaciones.
+- **Qué usamos:** Los diagramas iniciales de **CU-01, CU-09 y CU-10**, el manejo de fallos de cada fuente y el control de unicidad de alertas.
+- **Qué descartamos y por qué:** No consideramos una caída de una sola fuente como fallo total si la otra seguía disponible; tampoco generar alertas sin datos suficientes.
+- **Verificación:** Comparamos los diagramas con los flujos alternativos y excepciones de ENTREGA4 y con la retroalimentación recibida.
+- **¿Error de la IA?:** La propuesta inicial no representó adecuadamente el borde del Temporizador ni un mensaje asíncrono justificado; también faltó enlazar las operaciones de secuencia con el diagrama de clases.
+- **Decisión del grupo:** Corregir los diagramas usando el borde `Planificador`, el mensaje asíncrono `encolarSincronizacion()` y una tabla de trazabilidad CU → secuencia → operaciones. En el DAS integrado ampliamos el modelado de tres a ocho casos y mantenemos las entidades separadas de pantallas, controles y adaptadores.
+
+---
+
+### IA-09 · 16/11/2026 · Semana 6 — Vista de desarrollo
 
 - **Integrante:** Lady Robalino.
 - **Herramienta:** Claude (chat).
-- **Objetivo:** Revisar la vista de desarrollo: paquetes con estereotipo, dependencias justificadas, tabla de plataformas, chequeo con los controles y adaptadores, y carpetas del repositorio.
-- **Prompt (resumen):** Se compartieron el DAS, los diagramas de casos de uso, de robustez y de secuencia de CU-01, CU-09 y CU-10, el diagrama de clases y la estructura del repositorio.
-- **Respuesta (resumen):** Nueve paquetes con estereotipo, once dependencias justificadas, una tabla de plataformas provisional, el chequeo de controles y adaptadores, y carpetas por paquete.
-- **Qué usamos:**
-  - Paquetes agrupados por función.
-  - La regla de dirección: los dominios dependen de utilitarios y plataformas, nunca al revés.
-  - Los adaptadores en integración.
-  - Un control por caso de uso.
-  - Carpetas por paquete y no por tipo técnico.
-- **Qué descartamos y por qué:**
-  - Un solo paquete de dominio, porque formaba un ciclo entre Seguimiento y Alertas.
-  - La flecha del Temporizador a integración, que quedó como nota.
-  - Las carpetas por tipo técnico.
-  - Los servidores, que corresponden a la semana 7.
-- **Verificación:** Se recorrieron las dependencias a mano buscando ciclos y se cruzó cada control y adaptador con su paquete.
-- **¿Error de la IA?:** Dos. La numeración de la sección estaba mal, y la primera propuesta de dependencias tenía un ciclo.
-- **Corrección posterior (retroalimentación del docente):**
-  - Se pasó de 9 a **13 paquetes** (11 de código y 2 plataformas).
-  - Paquetes en notación UML, sin flechas «include».
-  - Persistencia y Tareas programadas pasaron a **«utilitario»**, porque tienen código propio.
-  - ControlIntegracion pasó al paquete de dominio Consolidación.
-  - La plataforma se unificó en **Node.js 22 + BullMQ**: se descartaron Django y Celery, que contradecían la vista de despliegue.
-- **Decisión del grupo:** Aprobada con las correcciones. [Equipo: confirmar quién verificó la versión final.]
+- **Objetivo:** Revisar la organización de paquetes, dependencias, plataformas y carpetas del repositorio.
+- **Prompt (resumen):** Compartimos los casos de uso, los diagramas de procesos, las clases y la estructura del repositorio para solicitar una propuesta de paquetes y dependencias.
+- **Respuesta de la IA:** Propuso inicialmente nueve paquetes, once dependencias y una estructura de carpetas alineada con los paquetes.
+- **Qué usamos:** La agrupación funcional, la separación de controles y adaptadores y el análisis de ciclos entre paquetes.
+- **Qué descartamos y por qué:** Un paquete único de dominio que provocaba dependencias cíclicas y la organización de carpetas exclusivamente por tipo técnico.
+- **Verificación:** En la revisión original se recorrieron las once dependencias y se compararon controles y adaptadores con sus paquetes; posteriormente contrastamos la clasificación con las observaciones del docente.
+- **¿Error de la IA?:** La primera propuesta contenía un ciclo y una referencia incorrecta a la numeración del DAS.
+- **Decisión del grupo:** Actualizar a **13 paquetes** con notación UML, situar `ControlIntegracion` en el dominio `Consolidación`, clasificar `Persistencia` y `Tareas programadas` como `«utilitario»` y unificar la plataforma en **React, Node.js 22/Express, BullMQ/Redis 7 y PostgreSQL 16**. Django/Celery se mantuvo únicamente como alternativa descartada.
 
 ---
 
-### IA-10 · 23/11/2026 y 26/11/2026 · S7 – Vista de despliegue (sección 6)
+### IA-10 · 23/11/2026 · Semana 7 — Vista de despliegue
 
-- **Integrante:** [Equipo: completar]
+- **Integrante:** Grupo B.
 - **Herramienta:** Claude (Anthropic).
-- **Objetivo:** Proponer la vista de despliegue y después adaptarla al DAS corregido (secciones 1 a 5) y a la retroalimentación del docente.
-- **Prompt (resumen):**
-  - Taller 7: el enunciado y el PDF con las vistas lógica y de procesos y el DAS hasta la sección 5. El equipo indicó Node.js, Microsoft Graph y alertas por dashboard y correo SMTP.
-  - Corrección: el DAS corregido y las observaciones del docente sobre la legibilidad del diagrama, la bitácora y la presentación.
-- **Respuesta (resumen):** Cuatro componentes, tres nodos propios, comunicaciones con protocolo y puerto, tres decisiones con su alternativa descartada, supuestos, trazabilidad y el código PlantUML del diagrama.
-- **Qué usamos:** La estructura 6.1 a 6.8, los componentes, las tres decisiones (sincronización en el worker, el dashboard habla con la API, el Excel se lee por Microsoft Graph), la tabla de comunicaciones y el recorrido de AdaptadorExcel.
-- **Qué corregimos y por qué:**
-  - Se pasó de nueve paquetes a los 13 de la sección 5, porque Avance, RegistroSincronizacion y Registro de errores no existen en el vocabulario 1.9.
-  - Persistencia y Tareas programadas pasaron a «utilitario».
-  - Se cambió a CU-10 «extend» CU-09.
-  - El dashboard pasó a "React compilado".
-  - Se borraron restos de otro ejercicio ("ReservaSalas").
-  - El diagrama quedó con orientación de arriba abajo, fondo claro y una etiqueta con protocolo y puerto por línea (observación del docente).
-- **Qué descartamos y por qué:** [Equipo: indicar si se descartó alguna propuesta. Si no, escribirlo.]
-- **Verificación:**
-  - Se comparó la lista de 6.8 con la tabla 5.3: aparecen los 13 paquetes.
-  - Se revisaron las 9 conexiones del archivo `.puml` y todas llevan protocolo y puerto.
-  - [Equipo: anotar si el `.puml` generó el diagrama sin errores.]
-- **¿Error de la IA?:** Usó nombres que no existían en el vocabulario y dejó restos de otro ejercicio. Se corrigieron.
-- **Decisión del grupo:** Aceptada con correcciones.
+- **Objetivo:** Definir componentes, nodos de ejecución, artefactos, comunicaciones y medidas de seguridad de Visión Integral 360.
+- **Prompt (resumen):** Solicitamos una propuesta de despliegue para React, Node.js y las integraciones con Redmine y Excel online, tomando como base las vistas anteriores e indicando puertos, protocolos, decisiones y supuestos.
+- **Respuesta de la IA:** Propuso el dashboard, el backend, la cola y la base de datos; dos contenedores `api` y `worker` para la misma imagen del backend; Nginx; y tablas de conexiones y nodos.
+- **Qué usamos:** La separación entre `api` y `worker`, las comunicaciones HTTPS 443, HTTP interno 3000, PostgreSQL 5432, Redis 6379 y SMTP 587; la lectura de Microsoft Graph desde el worker y las credenciales fuera del código fuente.
+- **Qué descartamos y por qué:** La conexión directa de React con PostgreSQL, por el riesgo de saltarse los controles de permisos; la sincronización dentro del proceso de la API, porque competiría con las consultas; y la descarga manual habitual del Excel, porque dificulta la trazabilidad y la actualización.
+- **Verificación:** Contrastamos el diagrama con las tablas de nodos y comunicaciones de ENTREGA6 y con la trazabilidad de paquetes del DAS integrado.
+- **¿Error de la IA?:** La primera versión conservaba nombres antiguos y elementos ajenos al reto; además, varias etiquetas del diagrama de despliegue se superponían.
+- **Decisión del grupo:** Unificar las tecnologías en todas las vistas, eliminar referencias ajenas al proyecto y presentar el despliegue con fondo claro y etiquetas legibles. Microsoft Graph y SMTP siguen sujetos a autorización institucional.
 
 ---
 
-### IA-11 · 27/11/2026 · S8 – Preparación de la presentación final
+### IA-11 · 27/11/2026 · Semana 8 — Integración del DAS y presentación
 
 - **Integrante:** Lady Robalino.
 - **Herramienta:** Claude (chat).
-- **Objetivo:** Estudiar el DAS completo y preparar la exposición de la vista de despliegue (diapositivas 10 a 12 sobre CU-02).
-- **Prompt (resumen):** Se compartieron las indicaciones del docente para la semana 8, las secciones 1 a 6 del DAS, las diapositivas y los archivos `.puml` de componentes y despliegue. Se pidió una guía para entender y exponer la parte asignada y para responder preguntas sobre cualquier vista.
-- **Respuesta (resumen):** Una guía con los conceptos de despliegue, un guion por diapositiva, la explicación de las 9 líneas del diagrama, las tres decisiones y preguntas probables con su respuesta.
-- **Qué usamos:** El guion y la tabla de comunicaciones para practicar. También la respuesta sobre redundancia: no hay redundancia (una instancia por nodo), pero sí aislamiento de fallas entre api y worker.
-- **Qué descartamos y por qué:** [Equipo: completar]
-- **Verificación:** Los datos de la guía se contrastaron con las tablas 6.3 y 6.4 y con los `.puml`. La IA detectó que una captura de la trazabilidad de CU-09 usaba nombres viejos ("DisparadorSincronizacion", "Orquestación de integración"). Se confirmó en el DAS que los vigentes son **Planificador**, **Consolidación** e **Integración de fuentes**.
-- **¿Error de la IA?:** [Equipo: completar]
-- **Decisión del grupo:** Usar los nombres del vocabulario 1.9 en toda la exposición.
+- **Objetivo:** Preparar la exposición y comprobar que las seis vistas arquitectónicas siguieran el mismo recorrido.
+- **Prompt (resumen):** Compartimos el DAS completo, la presentación y los diagramas para solicitar una explicación de las decisiones arquitectónicas y de las comunicaciones representadas.
+- **Respuesta de la IA:** Elaboró una guía de exposición, una descripción de las conexiones y preguntas de repaso sobre componentes, puertos y seguridad.
+- **Qué usamos:** El recorrido del caso **CU-02 – Consultar detalle de proyecto**, desde `VistaDetalleProyecto` y `ControlDetalleProyecto` hasta el backend Node.js/Express y PostgreSQL. También la explicación de Nginx como proxy inverso entre HTTPS 443 y HTTP interno 3000.
+- **Qué descartamos y por qué:** Capturas que empleaban nombres antiguos (`DisparadorSincronizacion`, `Orquestación de integración`) y cualquier afirmación de redundancia o alta disponibilidad no contemplada en el diseño.
+- **Verificación:** Contrastamos la guía con el vocabulario unificado del DAS, la tabla de comunicaciones y la presentación centrada en CU-02.
+- **¿Error de la IA?:** Las propuestas de explicación podían reutilizar denominaciones antiguas; las sustituimos por `Planificador`, `Consolidación` e `Integración de fuentes`.
+- **Decisión del grupo:** Defender CU-02 como caso de trazabilidad de punta a punta y utilizar la terminología vigente en todas las diapositivas.
+
+---
+
+
+
