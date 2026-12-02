@@ -1,1 +1,31 @@
-diagrama
+@startuml
+title CU-09 · FA-06 · Sincronización colgada
+autonumber
+
+actor Temporizador
+boundary Planificador
+control ControlIntegracion
+entity Sincronizacion
+
+Temporizador -> Planificador : disparar sincronización programada
+Planificador -> ControlIntegracion : iniciarSincronizacion(tipo = programada)
+ControlIntegracion -> Sincronizacion : hayEnCurso()
+Sincronizacion --> ControlIntegracion : enCurso, horaInicio
+
+alt FA-06 · hay una ejecución en curso que superó el tiempo máximo (colgada)
+  note over ControlIntegracion : Compara horaInicio con el tiempo máximo (supuesto SUP-10)
+  ControlIntegracion -> Sincronizacion : registrarResultado(fallida, "interrumpida: superó el tiempo máximo")
+  Sincronizacion --> ControlIntegracion : ejecución anterior cerrada
+  ControlIntegracion ->> Planificador : encolarSincronizacion(tipo = programada)
+  note over Planificador : Asíncrono: no espera. El worker toma el trabajo\ny reinicia en el paso 2 de CU-09 (Figura 9)
+else hay una ejecución en curso dentro del tiempo máximo
+  ControlIntegracion --> Planificador : no se inicia otra: ya hay una ejecución en curso
+else no hay ejecución en curso
+  note over ControlIntegracion, Sincronizacion : Flujo principal de CU-09 (Figura 9, paso 3)
+end
+
+note over Temporizador, Sincronizacion
+  Qué ve el usuario: el dashboard sigue mostrando el último dato válido con su fecha (RF-08, RNF-03).
+  El administrador ve en CU-11 la ejecución anterior como «fallida · interrumpida» y la nueva como «en curso».
+end note
+@enduml
